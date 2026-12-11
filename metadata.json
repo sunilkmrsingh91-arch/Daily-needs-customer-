@@ -1,0 +1,6 @@
+{
+  "name": "Daily Needs",
+  "description": "Daily Needs - Premium Indian Online Grocery Shopping App",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
