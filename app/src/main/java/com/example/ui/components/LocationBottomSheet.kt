@@ -57,7 +57,7 @@ fun LocationBottomSheet(
     contract = ActivityResultContracts.RequestPermission()
   ) { isGranted ->
     if (isGranted) {
-      onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211 (GPS Detected)")
+      onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211 (GPS)")
       onDismiss()
     } else {
       onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211")
@@ -75,25 +75,32 @@ fun LocationBottomSheet(
         .padding(20.dp)
         .navigationBarsPadding()
     ) {
+      // Horizontal Top Bar with Title and optional Back button
       Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
       ) {
-        Text(
-          text = when (subView) {
-            "add" -> "नया डिलीवरी पता जोड़ें (Add New Address)"
-            "search" -> "लोकेशन खोजें (Search Location)"
-            else -> "डिलीवरी लोकेशन चुनें (Choose Location)"
-          },
-          fontWeight = FontWeight.Bold,
-          fontSize = 18.sp,
-          color = DarkText
-        )
-        if (subView != "main") {
-          TextButton(onClick = { subView = "main" }) {
-            Text("पीछे (Back)", color = GreenPrimary)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+          if (subView != "main") {
+            IconButton(
+              onClick = { subView = "main" },
+              modifier = Modifier.size(32.dp)
+            ) {
+              Icon(imageVector = Icons.Default.ArrowBack, contentDescription = "Back", tint = GreenPrimary)
+            }
+            Spacer(modifier = Modifier.width(8.dp))
           }
+          Text(
+            text = when (subView) {
+              "add" -> "नया डिलीवरी पता जोड़ें (Add New Address)"
+              "search" -> "लोकेशन खोजें (Search Location)"
+              else -> "डिलीवरी लोकेशन चुनें (Choose Location)"
+            },
+            fontWeight = FontWeight.Bold,
+            fontSize = 18.sp,
+            color = DarkText
+          )
         }
       }
 
@@ -131,7 +138,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = houseNumber,
                 onValueChange = { houseNumber = it },
-                label = { Text("मकान / दुकान संख्या (House / Building)") },
+                label = { Text("मकान / दुकान संख्या (House / Building No.)") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -141,7 +148,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = street,
                 onValueChange = { street = it },
-                label = { Text("क्षेत्र / छितनी, मलियाबाग") },
+                label = { Text("गाँव / मोहल्ला / मलियाबाग, छितनी") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -162,7 +169,7 @@ fun LocationBottomSheet(
                 OutlinedTextField(
                   value = city,
                   onValueChange = { city = it },
-                  label = { Text("शहर / गाँव") },
+                  label = { Text("शहर / क्षेत्र") },
                   modifier = Modifier.weight(1f),
                   shape = RoundedCornerShape(10.dp),
                   singleLine = true
@@ -245,14 +252,18 @@ fun LocationBottomSheet(
               singleLine = true
             )
             Spacer(modifier = Modifier.height(16.dp))
+            // Distinct non-duplicate location options
             val matchedLocations = listOf(
               "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211",
-              "Chhitni, Maliabag, Dawat, Rohtas, Bihar – 802211, India",
-              "मलियाबाग बाजार, दावत, रोहतास, बिहार – 802211",
-              "छितनी मेन रोड, रोहतास, बिहार – 802211"
-            ).filter { it.contains(searchQuery, ignoreCase = true) || searchQuery.isBlank() }
+              "मलियाबाग मुख्य बाजार, दावत, रोहतास, बिहार – 802211",
+              "दावत ब्लॉक, रोहतास, बिहार – 802211",
+              "Chhitni, Maliabag, Dawat, Rohtas, Bihar – 802211, India"
+            ).distinct().filter { it.contains(searchQuery, ignoreCase = true) || searchQuery.isBlank() }
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+              modifier = Modifier.height(300.dp)
+            ) {
               items(matchedLocations) { loc ->
                 Card(
                   onClick = {
@@ -260,7 +271,8 @@ fun LocationBottomSheet(
                     onDismiss()
                   },
                   colors = CardDefaults.cardColors(containerColor = GreenLight),
-                  shape = RoundedCornerShape(8.dp)
+                  shape = RoundedCornerShape(8.dp),
+                  modifier = Modifier.fillMaxWidth()
                 ) {
                   Row(
                     modifier = Modifier
@@ -296,7 +308,8 @@ fun LocationBottomSheet(
                 }
               },
               colors = CardDefaults.cardColors(containerColor = GreenLight),
-              shape = RoundedCornerShape(12.dp)
+              shape = RoundedCornerShape(12.dp),
+              modifier = Modifier.fillMaxWidth()
             ) {
               Row(
                 modifier = Modifier
@@ -318,7 +331,8 @@ fun LocationBottomSheet(
               onClick = { subView = "search" },
               colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
               shape = RoundedCornerShape(12.dp),
-              elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+              elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+              modifier = Modifier.fillMaxWidth()
             ) {
               Row(
                 modifier = Modifier
@@ -337,7 +351,8 @@ fun LocationBottomSheet(
               onClick = { subView = "add" },
               colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
               shape = RoundedCornerShape(12.dp),
-              elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+              elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+              modifier = Modifier.fillMaxWidth()
             ) {
               Row(
                 modifier = Modifier
@@ -356,7 +371,7 @@ fun LocationBottomSheet(
 
             LazyColumn(
               verticalArrangement = Arrangement.spacedBy(8.dp),
-              modifier = Modifier.height(220.dp)
+              modifier = Modifier.height(200.dp)
             ) {
               items(savedAddresses) { addr ->
                 val formatted = addr.getFormattedAddress()
@@ -370,7 +385,8 @@ fun LocationBottomSheet(
                     containerColor = if (isSelected) GreenLight else MaterialTheme.colorScheme.surface
                   ),
                   shape = RoundedCornerShape(10.dp),
-                  elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                  elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
+                  modifier = Modifier.fillMaxWidth()
                 ) {
                   Row(
                     modifier = Modifier
