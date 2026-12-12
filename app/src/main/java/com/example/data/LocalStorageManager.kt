@@ -96,7 +96,7 @@ class LocalStorageManager(context: Context) {
           CartItem(SampleData.products[5], 1)
         ),
         totalAmount = 775.0,
-        deliveryAddress = "Maliabag, Chhitni, Rohtas, Bihar",
+        deliveryAddress = "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211",
         status = "Delivered"
       )
     )
@@ -153,7 +153,7 @@ class LocalStorageManager(context: Context) {
       name = prefs.getString("user_name", "Rahul Sharma") ?: "Rahul Sharma",
       phone = prefs.getString("user_phone", "+91 98765 43210") ?: "+91 98765 43210",
       email = prefs.getString("user_email", "rahul.sharma@gmail.com") ?: "rahul.sharma@gmail.com",
-      address = prefs.getString("user_address", "Maliabag, Chhitni, Rohtas, Bihar") ?: "Maliabag, Chhitni, Rohtas, Bihar",
+      address = prefs.getString("user_address", "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211") ?: "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211",
       isLoggedIn = prefs.getBoolean("user_logged_in", true)
     )
   }
@@ -163,7 +163,7 @@ class LocalStorageManager(context: Context) {
   }
 
   fun loadSelectedAddress(): String {
-    return prefs.getString("selected_delivery_address", null) ?: "Maliabag, Chhitni, Rohtas, Bihar"
+    return prefs.getString("selected_delivery_address", null) ?: "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211"
   }
 
   fun saveSavedAddresses(addresses: List<AddressItem>) {
@@ -191,19 +191,19 @@ class LocalStorageManager(context: Context) {
   fun loadSavedAddresses(): List<AddressItem> {
     val jsonStr = prefs.getString("saved_addresses_list", null)
     if (jsonStr == null) {
-      // Default Head Office Address
+      // Default Head Office Address (Chhitni, Maliabag, Dawat, Rohtas, Bihar 802211)
       return listOf(
         AddressItem(
-          id = "head_office_1",
+          id = "head_office_chhitni",
           fullName = "Daily Needs Head Office",
           phone = "+91 98765 43210",
           houseNumber = "Head Office",
-          street = "Maliabag, Chhitni",
-          landmark = "Main Market",
-          city = "Chhitni",
-          district = "Rohtas",
-          state = "Bihar",
-          pinCode = "821301",
+          street = "छितनी, मलियाबाग",
+          landmark = "दावत",
+          city = "रोहतास",
+          district = "रोहतास",
+          state = "बिहार",
+          pinCode = "802211",
           addressType = "Work",
           isDefault = true
         )

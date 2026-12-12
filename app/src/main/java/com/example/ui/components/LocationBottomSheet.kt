@@ -48,20 +48,19 @@ fun LocationBottomSheet(
   var street by remember { mutableStateOf("") }
   var landmark by remember { mutableStateOf("") }
   var city by remember { mutableStateOf("") }
-  var district by remember { mutableStateOf("Rohtas") }
-  var state by remember { mutableStateOf("Bihar") }
-  var pinCode by remember { mutableStateOf("") }
+  var district by remember { mutableStateOf("रोहतास (Rohtas)") }
+  var state by remember { mutableStateOf("बिहार (Bihar)") }
+  var pinCode by remember { mutableStateOf("802211") }
   var addressType by remember { mutableStateOf("Home") }
 
   val locationPermissionLauncher = rememberLauncherForActivityResult(
     contract = ActivityResultContracts.RequestPermission()
   ) { isGranted ->
     if (isGranted) {
-      // GPS Location acquired successfully -> Set to current GPS location simulation in Rohtas / Bihar
-      onSelectAddress("Maliabag, Chhitni, Rohtas, Bihar (GPS Detected)")
+      onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211 (GPS Detected)")
       onDismiss()
     } else {
-      onSelectAddress("Maliabag, Chhitni, Rohtas, Bihar")
+      onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211")
       onDismiss()
     }
   }
@@ -83,9 +82,9 @@ fun LocationBottomSheet(
       ) {
         Text(
           text = when (subView) {
-            "add" -> "Add New Delivery Address"
-            "search" -> "Search Location"
-            else -> "Choose Delivery Location"
+            "add" -> "नया डिलीवरी पता जोड़ें (Add New Address)"
+            "search" -> "लोकेशन खोजें (Search Location)"
+            else -> "डिलीवरी लोकेशन चुनें (Choose Location)"
           },
           fontWeight = FontWeight.Bold,
           fontSize = 18.sp,
@@ -93,7 +92,7 @@ fun LocationBottomSheet(
         )
         if (subView != "main") {
           TextButton(onClick = { subView = "main" }) {
-            Text("Back", color = GreenPrimary)
+            Text("पीछे (Back)", color = GreenPrimary)
           }
         }
       }
@@ -112,7 +111,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = fullName,
                 onValueChange = { fullName = it },
-                label = { Text("Full Name") },
+                label = { Text("पूरा नाम (Full Name)") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -122,7 +121,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = phone,
                 onValueChange = { phone = it },
-                label = { Text("Mobile Number") },
+                label = { Text("मोबाइल नंबर (Mobile Number)") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -132,7 +131,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = houseNumber,
                 onValueChange = { houseNumber = it },
-                label = { Text("House / Building Number") },
+                label = { Text("मकान / दुकान संख्या (House / Building)") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -142,7 +141,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = street,
                 onValueChange = { street = it },
-                label = { Text("Street / Area / Village") },
+                label = { Text("क्षेत्र / छितनी, मलियाबाग") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -152,7 +151,7 @@ fun LocationBottomSheet(
               OutlinedTextField(
                 value = landmark,
                 onValueChange = { landmark = it },
-                label = { Text("Landmark (Optional)") },
+                label = { Text("लैंडमार्क (दावत / Landmark)") },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(10.dp),
                 singleLine = true
@@ -163,7 +162,7 @@ fun LocationBottomSheet(
                 OutlinedTextField(
                   value = city,
                   onValueChange = { city = it },
-                  label = { Text("Village / City") },
+                  label = { Text("शहर / गाँव") },
                   modifier = Modifier.weight(1f),
                   shape = RoundedCornerShape(10.dp),
                   singleLine = true
@@ -171,7 +170,7 @@ fun LocationBottomSheet(
                 OutlinedTextField(
                   value = pinCode,
                   onValueChange = { pinCode = it },
-                  label = { Text("PIN Code") },
+                  label = { Text("PIN कोड (802211)") },
                   modifier = Modifier.weight(1f),
                   shape = RoundedCornerShape(10.dp),
                   singleLine = true
@@ -183,7 +182,7 @@ fun LocationBottomSheet(
                 OutlinedTextField(
                   value = district,
                   onValueChange = { district = it },
-                  label = { Text("District") },
+                  label = { Text("जिला (Rohtas)") },
                   modifier = Modifier.weight(1f),
                   shape = RoundedCornerShape(10.dp),
                   singleLine = true
@@ -191,7 +190,7 @@ fun LocationBottomSheet(
                 OutlinedTextField(
                   value = state,
                   onValueChange = { state = it },
-                  label = { Text("State") },
+                  label = { Text("राज्य (Bihar)") },
                   modifier = Modifier.weight(1f),
                   shape = RoundedCornerShape(10.dp),
                   singleLine = true
@@ -202,7 +201,7 @@ fun LocationBottomSheet(
               Spacer(modifier = Modifier.height(8.dp))
               Button(
                 onClick = {
-                  if (houseNumber.isNotBlank() && street.isNotBlank() && city.isNotBlank()) {
+                  if (houseNumber.isNotBlank() && street.isNotBlank()) {
                     val newAddr = AddressItem(
                       id = "addr_" + System.currentTimeMillis(),
                       fullName = if (fullName.isBlank()) "Customer" else fullName,
@@ -228,7 +227,7 @@ fun LocationBottomSheet(
                 colors = ButtonDefaults.buttonColors(containerColor = GreenPrimary),
                 shape = RoundedCornerShape(10.dp)
               ) {
-                Text("Save Address & Deliver Here", fontWeight = FontWeight.Bold)
+                Text("पता सेव करें और यहाँ डिलीवर करें", fontWeight = FontWeight.Bold)
               }
             }
           }
@@ -239,7 +238,7 @@ fun LocationBottomSheet(
             OutlinedTextField(
               value = searchQuery,
               onValueChange = { searchQuery = it },
-              placeholder = { Text("Search area, pincode (e.g. Chhitni, Rohtas)") },
+              placeholder = { Text("छितनी, मलियाबाग, दावत, रोहतास खोजें...") },
               leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search", tint = GreenPrimary) },
               modifier = Modifier.fillMaxWidth(),
               shape = RoundedCornerShape(10.dp),
@@ -247,10 +246,10 @@ fun LocationBottomSheet(
             )
             Spacer(modifier = Modifier.height(16.dp))
             val matchedLocations = listOf(
-              "Maliabag, Chhitni, Rohtas, Bihar - 821301",
-              "Chhitni Main Market, Rohtas, Bihar - 821301",
-              "Sasaram Road, Chhitni, Rohtas, Bihar - 821305",
-              "Dehri-on-Sone, Rohtas, Bihar - 821307"
+              "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211",
+              "Chhitni, Maliabag, Dawat, Rohtas, Bihar – 802211, India",
+              "मलियाबाग बाजार, दावत, रोहतास, बिहार – 802211",
+              "छितनी मेन रोड, रोहतास, बिहार – 802211"
             ).filter { it.contains(searchQuery, ignoreCase = true) || searchQuery.isBlank() }
 
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -290,7 +289,7 @@ fun LocationBottomSheet(
                   Manifest.permission.ACCESS_FINE_LOCATION
                 )
                 if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
-                  onSelectAddress("Maliabag, Chhitni, Rohtas, Bihar (GPS)")
+                  onSelectAddress("छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211 (GPS)")
                   onDismiss()
                 } else {
                   locationPermissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -308,8 +307,8 @@ fun LocationBottomSheet(
                 Icon(Icons.Default.MyLocation, contentDescription = "GPS", tint = GreenPrimary)
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
-                  Text(text = "Use Current Location", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = GreenDark)
-                  Text(text = "Using GPS / Device Location", fontSize = 11.sp, color = Color.Gray)
+                  Text(text = "वर्तमान लोकेशन का उपयोग करें (Use Current Location)", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = GreenDark)
+                  Text(text = "GPS / Device Location", fontSize = 11.sp, color = Color.Gray)
                 }
               }
             }
@@ -329,7 +328,7 @@ fun LocationBottomSheet(
               ) {
                 Icon(Icons.Default.Search, contentDescription = "Search", tint = GreenPrimary)
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(text = "Search Location or Pincode", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = DarkText)
+                Text(text = "लोकेशन या पिनकोड खोजें (Search Location)", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = DarkText)
               }
             }
 
@@ -348,12 +347,12 @@ fun LocationBottomSheet(
               ) {
                 Icon(Icons.Default.AddLocation, contentDescription = "Add", tint = GreenPrimary)
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(text = "Add New Delivery Address", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = DarkText)
+                Text(text = "नया डिलीवरी पता जोड़ें (Add New Address)", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = DarkText)
               }
             }
 
             Spacer(modifier = Modifier.height(4.dp))
-            Text(text = "Saved Addresses", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = DarkText)
+            Text(text = "सहेजे गए पते (Saved Addresses)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = DarkText)
 
             LazyColumn(
               verticalArrangement = Arrangement.spacedBy(8.dp),

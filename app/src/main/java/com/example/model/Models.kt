@@ -54,6 +54,6 @@ data class UserProfile(
   val name: String = "Rahul Sharma",
   val phone: String = "+91 98765 43210",
   val email: String = "rahul.sharma@gmail.com",
-  val address: String = "Maliabag, Chhitni, Rohtas, Bihar",
+  val address: String = "छितनी, मलियाबाग, दावत, रोहतास, बिहार – 802211",
   val isLoggedIn: Boolean = true
 )
