@@ -2,6 +2,7 @@ package com.example.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.example.model.AddressItem
 import com.example.model.CartItem
 import com.example.model.Order
 import com.example.model.UserProfile
@@ -95,7 +96,7 @@ class LocalStorageManager(context: Context) {
           CartItem(SampleData.products[5], 1)
         ),
         totalAmount = 775.0,
-        deliveryAddress = "Flat 402, Green Valley Apartments, Connaught Place, New Delhi - 110001",
+        deliveryAddress = "Maliabag, Chhitni, Rohtas, Bihar",
         status = "Delivered"
       )
     )
@@ -152,8 +153,87 @@ class LocalStorageManager(context: Context) {
       name = prefs.getString("user_name", "Rahul Sharma") ?: "Rahul Sharma",
       phone = prefs.getString("user_phone", "+91 98765 43210") ?: "+91 98765 43210",
       email = prefs.getString("user_email", "rahul.sharma@gmail.com") ?: "rahul.sharma@gmail.com",
-      address = prefs.getString("user_address", "Flat 402, Green Valley Apartments, Connaught Place, New Delhi - 110001") ?: "",
+      address = prefs.getString("user_address", "Maliabag, Chhitni, Rohtas, Bihar") ?: "Maliabag, Chhitni, Rohtas, Bihar",
       isLoggedIn = prefs.getBoolean("user_logged_in", true)
     )
+  }
+
+  fun saveSelectedAddress(address: String) {
+    prefs.edit().putString("selected_delivery_address", address).apply()
+  }
+
+  fun loadSelectedAddress(): String {
+    return prefs.getString("selected_delivery_address", null) ?: "Maliabag, Chhitni, Rohtas, Bihar"
+  }
+
+  fun saveSavedAddresses(addresses: List<AddressItem>) {
+    val jsonArray = JSONArray()
+    for (addr in addresses) {
+      val obj = JSONObject().apply {
+        put("id", addr.id)
+        put("fullName", addr.fullName)
+        put("phone", addr.phone)
+        put("houseNumber", addr.houseNumber)
+        put("street", addr.street)
+        put("landmark", addr.landmark)
+        put("city", addr.city)
+        put("district", addr.district)
+        put("state", addr.state)
+        put("pinCode", addr.pinCode)
+        put("addressType", addr.addressType)
+        put("isDefault", addr.isDefault)
+      }
+      jsonArray.put(obj)
+    }
+    prefs.edit().putString("saved_addresses_list", jsonArray.toString()).apply()
+  }
+
+  fun loadSavedAddresses(): List<AddressItem> {
+    val jsonStr = prefs.getString("saved_addresses_list", null)
+    if (jsonStr == null) {
+      // Default Head Office Address
+      return listOf(
+        AddressItem(
+          id = "head_office_1",
+          fullName = "Daily Needs Head Office",
+          phone = "+91 98765 43210",
+          houseNumber = "Head Office",
+          street = "Maliabag, Chhitni",
+          landmark = "Main Market",
+          city = "Chhitni",
+          district = "Rohtas",
+          state = "Bihar",
+          pinCode = "821301",
+          addressType = "Work",
+          isDefault = true
+        )
+      )
+    }
+    val list = mutableListOf<AddressItem>()
+    try {
+      val jsonArray = JSONArray(jsonStr)
+      for (i in 0 until jsonArray.length()) {
+        val obj = jsonArray.getJSONObject(i)
+        list.add(
+          AddressItem(
+            id = obj.getString("id"),
+            fullName = obj.getString("fullName"),
+            phone = obj.getString("phone"),
+            houseNumber = obj.getString("houseNumber"),
+            street = obj.getString("street"),
+            landmark = obj.optString("landmark", ""),
+            city = obj.getString("city"),
+            district = obj.getString("district"),
+            state = obj.getString("state"),
+            pinCode = obj.getString("pinCode"),
+            addressType = obj.getString("addressType"),
+            isDefault = obj.getBoolean("isDefault")
+          )
+        )
+      }
+    } catch (e: Exception) {
+      e.printStackTrace()
+    }
+    return list
   }
 }

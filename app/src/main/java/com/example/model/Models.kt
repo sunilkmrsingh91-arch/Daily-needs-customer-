@@ -30,10 +30,30 @@ data class Order(
   val status: String
 )
 
+data class AddressItem(
+  val id: String,
+  val fullName: String,
+  val phone: String,
+  val houseNumber: String,
+  val street: String,
+  val landmark: String,
+  val city: String,
+  val district: String,
+  val state: String,
+  val pinCode: String,
+  val addressType: String, // Home, Work, Other
+  val isDefault: Boolean = false
+) {
+  fun getFormattedAddress(): String {
+    val parts = listOf(houseNumber, street, landmark, city, district, state, pinCode).filter { it.isNotBlank() }
+    return parts.joinToString(", ")
+  }
+}
+
 data class UserProfile(
   val name: String = "Rahul Sharma",
   val phone: String = "+91 98765 43210",
   val email: String = "rahul.sharma@gmail.com",
-  val address: String = "Flat 402, Green Valley Apartments, Connaught Place, New Delhi - 110001",
+  val address: String = "Maliabag, Chhitni, Rohtas, Bihar",
   val isLoggedIn: Boolean = true
 )

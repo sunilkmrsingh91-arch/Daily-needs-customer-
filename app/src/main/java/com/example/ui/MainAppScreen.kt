@@ -10,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.data.LocalStorageManager
+import com.example.model.AddressItem
 import com.example.model.CartItem
 import com.example.model.Order
 import com.example.model.Product
@@ -23,6 +24,8 @@ fun MainAppScreen(localStorage: LocalStorageManager) {
   var cartItems by remember { mutableStateOf(localStorage.loadCart()) }
   var orders by remember { mutableStateOf(localStorage.loadOrders()) }
   var userProfile by remember { mutableStateOf(localStorage.loadUser()) }
+  var selectedDeliveryAddress by remember { mutableStateOf(localStorage.loadSelectedAddress()) }
+  var savedAddresses by remember { mutableStateOf(localStorage.loadSavedAddresses()) }
   var selectedCategoryFilter by remember { mutableStateOf<String?>(null) }
   var selectedProductForDetail by remember { mutableStateOf<Product?>(null) }
 
@@ -135,6 +138,24 @@ fun MainAppScreen(localStorage: LocalStorageManager) {
       when (selectedTab) {
         0 -> HomeScreen(
           cartMap = cartMap,
+          selectedDeliveryAddress = selectedDeliveryAddress,
+          savedAddresses = savedAddresses,
+          onAddressChanged = { newAddr ->
+            selectedDeliveryAddress = newAddr
+            localStorage.saveSelectedAddress(newAddr)
+          },
+          onSaveNewAddress = { newAddr ->
+            val updatedList = savedAddresses + newAddr
+            savedAddresses = updatedList
+            localStorage.saveSavedAddresses(updatedList)
+            selectedDeliveryAddress = newAddr.getFormattedAddress()
+            localStorage.saveSelectedAddress(selectedDeliveryAddress)
+          },
+          onDeleteAddress = { id ->
+            val updatedList = savedAddresses.filter { it.id != id }
+            savedAddresses = updatedList
+            localStorage.saveSavedAddresses(updatedList)
+          },
           onAddToCart = ::addToCart,
           onIncrement = ::incrementProduct,
           onDecrement = ::decrementProduct,
@@ -162,6 +183,7 @@ fun MainAppScreen(localStorage: LocalStorageManager) {
         )
         3 -> CartScreen(
           cartItems = cartItems,
+          selectedDeliveryAddress = selectedDeliveryAddress,
           onIncrement = ::incrementCartItem,
           onDecrement = ::decrementCartItem,
           onRemove = ::removeCartItem,

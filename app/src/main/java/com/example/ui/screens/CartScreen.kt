@@ -7,8 +7,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -29,6 +29,7 @@ import java.util.*
 @Composable
 fun CartScreen(
   cartItems: List<CartItem>,
+  selectedDeliveryAddress: String,
   onIncrement: (CartItem) -> Unit,
   onDecrement: (CartItem) -> Unit,
   onRemove: (CartItem) -> Unit,
@@ -113,8 +114,29 @@ fun CartScreen(
         LazyColumn(
           contentPadding = PaddingValues(16.dp),
           verticalArrangement = Arrangement.spacedBy(10.dp),
-          modifier = Modifier.padding(bottom = 140.dp)
+          modifier = Modifier.padding(bottom = 160.dp)
         ) {
+          // Delivery address preview card in cart
+          item {
+            Card(
+              shape = RoundedCornerShape(12.dp),
+              colors = CardDefaults.cardColors(containerColor = GreenLight),
+              modifier = Modifier.fillMaxWidth()
+            ) {
+              Row(
+                modifier = Modifier.padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Icon(Icons.Default.LocationOn, contentDescription = "Location", tint = GreenPrimary)
+                Spacer(modifier = Modifier.width(8.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(text = "Delivering to:", fontSize = 11.sp, color = Color.Gray)
+                  Text(text = selectedDeliveryAddress, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = DarkText, maxLines = 2)
+                }
+              }
+            }
+          }
+
           items(cartItems) { item ->
             Card(
               shape = RoundedCornerShape(12.dp),
@@ -173,7 +195,7 @@ fun CartScreen(
                       imageVector = Icons.Default.Delete,
                       contentDescription = "Remove",
                       tint = ErrorRed,
-                      modifier = Modifier.size(18.sp.value.dp)
+                      modifier = Modifier.size(18.dp)
                     )
                   }
 
@@ -236,7 +258,7 @@ fun CartScreen(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceBetween
             ) {
-              Text(text = "Delivery Fee (Free > ₹199)", fontSize = 13.sp, color = Color.Gray)
+              Text(text = "Delivery Fee", fontSize = 13.sp, color = Color.Gray)
               Text(
                 text = if (deliveryFee == 0.0) "FREE" else "₹25",
                 fontWeight = FontWeight.SemiBold,
@@ -252,7 +274,7 @@ fun CartScreen(
               Text(text = "Handling Charge", fontSize = 13.sp, color = Color.Gray)
               Text(text = "₹5", fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
             }
-            Divider(modifier = Modifier.padding(vertical = 8.dp), color = GrayBorder)
+            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = GrayBorder)
             Row(
               modifier = Modifier.fillMaxWidth(),
               horizontalArrangement = Arrangement.SpaceBetween
@@ -271,7 +293,7 @@ fun CartScreen(
                   date = dateStr,
                   items = cartItems.toList(),
                   totalAmount = grandTotal,
-                  deliveryAddress = "Flat 402, Green Valley Apartments, Connaught Place, New Delhi - 110001",
+                  deliveryAddress = selectedDeliveryAddress,
                   status = "Order Placed"
                 )
                 placedOrder = newOrder
@@ -321,7 +343,7 @@ fun CartScreen(
           )
           Spacer(modifier = Modifier.height(4.dp))
           Text(
-            text = "Your daily essentials will be delivered in 10 minutes to Connaught Place, New Delhi.",
+            text = "Delivery Time Will Be Confirmed. Delivering to: ${placedOrder?.deliveryAddress}",
             fontSize = 13.sp,
             color = Color.Gray
           )

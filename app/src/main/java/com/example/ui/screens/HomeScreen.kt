@@ -10,11 +10,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -24,13 +25,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.SampleData
+import com.example.model.AddressItem
 import com.example.model.Product
+import com.example.ui.components.LocationBottomSheet
 import com.example.ui.components.ProductCard
 import com.example.ui.theme.*
 
 @Composable
 fun HomeScreen(
   cartMap: Map<String, Int>,
+  selectedDeliveryAddress: String,
+  savedAddresses: List<AddressItem>,
+  onAddressChanged: (String) -> Unit,
+  onSaveNewAddress: (AddressItem) -> Unit,
+  onDeleteAddress: (String) -> Unit,
   onAddToCart: (Product) -> Unit,
   onIncrement: (Product) -> Unit,
   onDecrement: (Product) -> Unit,
@@ -39,6 +47,7 @@ fun HomeScreen(
   onProductClick: (Product) -> Unit
 ) {
   val scrollState = rememberScrollState()
+  var showLocationModal by remember { mutableStateOf(false) }
 
   Column(
     modifier = Modifier
@@ -56,6 +65,7 @@ fun HomeScreen(
       Row(
         modifier = Modifier
           .fillMaxWidth()
+          .clickable { showLocationModal = true }
           .padding(horizontal = 16.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -78,15 +88,24 @@ fun HomeScreen(
             )
           }
           Spacer(modifier = Modifier.width(8.dp))
-          Column {
+          Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              Text(
+                text = "Delivery Time Will Be Confirmed",
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp,
+                color = GreenDark
+              )
+              Icon(
+                imageVector = Icons.Default.KeyboardArrowDown,
+                contentDescription = "Change Location",
+                tint = GreenPrimary,
+                modifier = Modifier.size(16.dp)
+              )
+            }
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
-              text = "Delivery in 10 Minutes",
-              fontWeight = FontWeight.Bold,
-              fontSize = 13.sp,
-              color = DarkText
-            )
-            Text(
-              text = "Connaught Place, New Delhi",
+              text = selectedDeliveryAddress,
               fontSize = 11.sp,
               color = Color.Gray,
               maxLines = 1
@@ -164,7 +183,7 @@ fun HomeScreen(
             shape = RoundedCornerShape(4.dp)
           ) {
             Text(
-              text = "SUPER SAVER DEAL",
+              text = "DAILY NEEDS HEAD OFFICE • ROHTAS",
               color = White,
               fontSize = 10.sp,
               fontWeight = FontWeight.Bold,
@@ -173,7 +192,7 @@ fun HomeScreen(
           }
           Spacer(modifier = Modifier.height(8.dp))
           Text(
-            text = "Fresh Vegetables &\nGroceries at Your Doorstep",
+            text = "Fresh Vegetables &\nGroceries in Rohtas & Bihar",
             color = White,
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold
@@ -348,7 +367,6 @@ fun HomeScreen(
 
     Spacer(modifier = Modifier.height(10.dp))
 
-    // Products Grid preview (list items)
     Column(
       modifier = Modifier
         .fillMaxWidth()
@@ -379,5 +397,22 @@ fun HomeScreen(
         }
       }
     }
+  }
+
+  if (showLocationModal) {
+    LocationBottomSheet(
+      currentSelectedAddress = selectedDeliveryAddress,
+      savedAddresses = savedAddresses,
+      onSelectAddress = { newAddr ->
+        onAddressChanged(newAddr)
+      },
+      onSaveNewAddress = { newAddr ->
+        onSaveNewAddress(newAddr)
+      },
+      onDeleteAddress = { id ->
+        onDeleteAddress(id)
+      },
+      onDismiss = { showLocationModal = false }
+    )
   }
 }
