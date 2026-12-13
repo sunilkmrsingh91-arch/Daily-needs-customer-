@@ -99,7 +99,7 @@ fun MainAppScreen(localStorage: LocalStorageManager) {
         )
         NavigationBarItem(
           icon = { Icon(Icons.Default.Category, contentDescription = "Categories") },
-          label = { Text("Categories") },
+          label = { Text("CAT") },
           selected = selectedTab == 1,
           onClick = {
             selectedCategoryFilter = null
